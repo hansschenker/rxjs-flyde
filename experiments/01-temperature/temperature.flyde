@@ -1,0 +1,39 @@
+node:
+  id: CelsiusToFahrenheit
+  inputs:
+    celsius:
+      mode: required
+      type: number
+  outputs:
+    fahrenheit:
+      type: number
+  inputsPosition:
+    celsius: { x: -320, y: 0 }
+  outputsPosition:
+    fahrenheit: { x: 340, y: 0 }
+  instances:
+    - id: scale
+      nodeId: Scale
+      type: code
+      source:
+        type: file
+        data: ./Scale.flyde.ts
+      config: {}
+      inputConfig: {}
+      pos: { x: -150, y: 0 }
+    - id: offset
+      nodeId: Offset
+      type: code
+      source:
+        type: file
+        data: ./Offset.flyde.ts
+      config: {}
+      inputConfig: {}
+      pos: { x: 80, y: 0 }
+  connections:
+    - from: { insId: __this, pinId: celsius }
+      to: { insId: scale, pinId: celsius }
+    - from: { insId: scale, pinId: scaled }
+      to: { insId: offset, pinId: scaled }
+    - from: { insId: offset, pinId: fahrenheit }
+      to: { insId: __this, pinId: fahrenheit }

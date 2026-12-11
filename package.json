@@ -1,0 +1,21 @@
+{
+  "name": "rxjs-flyde",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent Flyde / RxJS 7.8.2 compatibility experiments",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node -r ts-node/register --test experiments/01-temperature/temperature.test.ts"
+  },
+  "dependencies": {
+    "@flyde/core": "1.0.46",
+    "@flyde/loader": "1.0.46",
+    "@flyde/nodes": "1.0.46",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "ts-node": "10.9.2",
+    "typescript": "5.5.4"
+  }
+}
